@@ -35,9 +35,4 @@ bin/
 
 # Java
 *.class
-# IntelliJ IDEA local project files
-.idea/
-*.iml
 
-# Java bytecode
-*.class
