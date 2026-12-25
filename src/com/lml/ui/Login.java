@@ -58,7 +58,7 @@ public class Login {
         int index = index(users, username);
         //用户存在，取出用户信息，判断状态
         if (!users.get(index).isStatus()) {
-            System.out.println("用户已被锁定，请联系客服xxxxxxx");
+            System.out.println("用户已被锁定，请联系客服");
             return;
         }
 
@@ -88,7 +88,9 @@ public class Login {
                 System.out.println("验证码输入有误！请重新输入");
                 continue;
             }
-            System.out.println("密码验证码正确，登录成功，启动中————————————————————");
+            System.out.println("密码验证码正确，登录成功");
+            Fightgame fg= new Fightgame();
+            fg.gameStart(username);
             break;
         }
 

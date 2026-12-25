@@ -22,7 +22,7 @@ public class User {
 
     //用户无法设置，是自动生成的，格式为：heima+5位数字的随机
     public String creatID() {
-        StringBuilder sb = new StringBuilder("heima");
+        StringBuilder sb = new StringBuilder("lin");
         Random r = new Random();
         for (int i = 0; i < 5; i++) {
             sb.append(r.nextInt(10));
