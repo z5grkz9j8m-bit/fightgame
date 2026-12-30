@@ -44,7 +44,11 @@ public class Role {
 
     //展示目前状态
     public void show(){
-        System.out.println(name+"当前生命值:"+HP+"，攻击："+attack+",防御值："+defense);
+        System.out.println(describe());
+    }
+
+    public String describe() {
+        return name+"当前生命值:"+HP+"，攻击："+attack+",防御值："+defense;
     }
 
 }
