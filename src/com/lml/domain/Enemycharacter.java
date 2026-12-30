@@ -15,13 +15,13 @@ public class Enemycharacter extends Role {
     }
 
     @Override
-    public void takeDamage(int damage) {
+    public int getDamage(int attack) {
         //判断是否处于防御状态
+        int damage = Math.max(attack-defense,1);
         if (defending) {
             damage = Math.max(damage / 2, 1);
             defending = false;
         }
-        super.takeDamage(damage);
-
+        return damage;
     }
 }

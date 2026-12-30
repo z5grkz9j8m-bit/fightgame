@@ -30,18 +30,16 @@ public class Role {
             HP = MaxHP;
         }
     }
-    //受到伤害，传入伤害
+    //计算伤害，传入攻击力
+    public int getDamage(int attack) {
+        return Math.max(attack-defense,1);
+    }
+    //受伤害扣血
     public void takeDamage(int damage) {
-        if (defense>=damage){
-            HP = HP-1;
-        }
-        else {
-            HP = HP+defense-damage;
-        }
+        HP -= damage;
         if (HP <= 0) {
             HP = 0;
         }
-
     }
 
     //展示目前状态
