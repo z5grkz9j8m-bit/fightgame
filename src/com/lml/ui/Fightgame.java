@@ -29,6 +29,8 @@ public class Fightgame {
 
     //启动游戏
     Herocharacter currentPlayer;
+    Enemycharacter opponent;
+    int battleNumber, roundNumber;
 
     public void gameStart(String username) {
         // 1.显示游戏标题
@@ -70,8 +72,11 @@ public class Fightgame {
             }
 
             //回合开始：敌人被击败则 break 结束本场，玩家阵亡则结束整局
+            opponent = EnemyRolelist.get(index);
+            battleNumber = count;
             int innercount = 1;
             while (EnemyRolelist.get(index).isAlive() && player.isAlive()) {
+                roundNumber = innercount;
                 out.println("---------------------------------------------------------");
                 out.println("⚔\uFE0F第" + innercount + "回合战斗开始！");
                 printPlayerBars(player);

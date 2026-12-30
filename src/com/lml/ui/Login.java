@@ -12,6 +12,11 @@ import java.util.Scanner;
 public class Login {
     private Fightgame activeGame;
 
+    // 在游戏线程复制数值，窗口刷新时不直接读取正在变化的角色。
+    BattleHud.State battleState() {
+        return activeGame == null || activeGame.opponent == null ? null : new BattleHud.State(activeGame);
+    }
+
     public java.util.List<String> inventory() {
         if (activeGame == null || activeGame.currentPlayer == null) return java.util.List.of();
         return activeGame.currentPlayer.packageList.stream()
